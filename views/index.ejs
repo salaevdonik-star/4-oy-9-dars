@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+</head>
+
+<body>
+  <!-- header  -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dropdown
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Action</a></li>
+              <li><a class="dropdown-item" href="#">Another action</a></li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">Something else here</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-success" type="submit">
+            Search
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <!-- header  -->
+  <!-- hero  -->
+  <div id="carouselExample" class="carousel slide">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="image/one.avif" class="d-block w-100" alt="..." height="400" />
+      </div>
+      <div class="carousel-item">
+        <img src="image/two.jpg" class="d-block w-100" alt="..." height="400" />
+      </div>
+      <div class="carousel-item">
+        <img src="image/three.jpg" class="d-block w-100" alt="..." height="400" />
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+  <!-- hero  -->
+
+  <!-- add fastfood -->
+  <!-- Button trigger modal -->
+
+  <!-- Modal -->
+  <div class="container">
+    <button type="button" class="btn btn-primary mt-5" data-bs-toggle="modal" data-bs-target="#exampleModal">
+      Add Fast Food
+    </button>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Add Fast Food</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- form  -->
+            <form method="post" action="/add_fastFood" enctype="multipart/form-data">
+              <div class="mb-3">
+
+                <input type="text" class="form-control mb-3" id="exampleInputEmail1" aria-describedby="emailHelp"
+                  placeholder="title..." name="title">
+
+                <input type="text" class="form-control mb-3" id="exampleInputEmail1" aria-describedby="emailHelp"
+                  placeholder="price..." name="price">
+
+                <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                  placeholder="desc..." name="desc">
+                <input type="file" class="form-control mb-3" name="image" accept="image/*">
+
+              </div>
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+            <!-- form  -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- add fastfood -->
+
+  <!-- fastfood  -->
+  <div class="container">
+    <h1 class="mt-5 mb-3">Fast Food list</h1>
+
+    <% const images=[ "pitsa.jpg" , "lavash.jpg" , "burger.jpg" , "donar.jpg" , "chickenburger.jpg" , "hotdog.jpg"
+      , "sandwich.jpg" , "fri.jpg" ]; %>
+
+      <div class="box d-flex justify-content-between flex-wrap gap-3">
+        <% fastfood.forEach((element, index)=> { %>
+          <div class="card mb-4" style="width: 18rem">
+
+            <img src="/image/<%= images[index] %>" class="card-img-top" alt="<%= element.title %>"
+              style="height: 200px; object-fit: cover;">
+
+            <div class="card-body">
+              <h5 class="card-title">
+                <%= element.title %>
+              </h5>
+              <p class="card-text">
+                <%= element.desc %>
+              </p>
+              <p class="card-text"><strong>
+                  <%= element.price %> so'm
+                </strong></p>
+              <a href="get_one_fastfood/<%= element.id %>" class="btn btn-primary">View details</a>
+            </div>
+          </div>
+          <% }) %>
+      </div>
+  </div>
+  <!-- fastfood  -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
